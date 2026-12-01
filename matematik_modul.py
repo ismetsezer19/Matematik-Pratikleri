@@ -10,4 +10,22 @@
 # saat_dakika_hesaplayici("03:12",96) -> 4:48 
                              #:str           #:int 
 def saat_dakika_hesaplayici(baslangic_zamani,dakika):
-    baslangic_saat,baslangic_dakika = baslangic_zamani.split(":")                                                               baslangic_saat = int(baslangic_saat)                          baslangic_dakika = int(baslangic_dakika)                      durum = True                                                  baslangic_dakika += dakika                                                                                                  while durum:                                                                                                                    if baslangic_dakika < 60 :                                        durum = False                                                 continue                                                  baslangic_saatine_eklenecek_saat = math.floor(baslangic_dakika / 60 )                                                       baslangic_saat += baslangic_saatine_eklenecek_saat            baslangic_dakika = baslangic_dakika - (baslangic_saatine_eklenecek_saat* 60)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              return f"{baslangic_saat}:{baslangic_dakika}"
+    baslangic_saat,baslangic_dakika = baslangic_zamani.split(":")                 
+
+    baslangic_saat = int(baslangic_saat)
+
+    baslangic_dakika = int(baslangic_dakika)  
+
+    durum = True  
+
+    baslangic_dakika += dakika   
+    while durum:   
+        if baslangic_dakika < 60 :
+            durum = False          
+            continue
+        baslangic_saatine_eklenecek_saat = math.floor(baslangic_dakika / 60 )  
+
+        baslangic_saat += baslangic_saatine_eklenecek_saat 
+        baslangic_dakika = baslangic_dakika - (baslangic_saatine_eklenecek_saat* 60)       
+
+    return f"{baslangic_saat}:{baslangic_dakika}"
